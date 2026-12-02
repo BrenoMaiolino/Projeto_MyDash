@@ -271,15 +271,22 @@ T('pomodoro', 'Pomodoro', {
   },
 });
 
+/* 5º dia útil do mês (seg–sex, sem feriados nacionais/ponto facultativo bancário) */
+const BIZ_OFF = /^(Ano Novo|Carnaval|Sexta-feira Santa|Tiradentes|Dia do Trabalho|Corpus Christi|Independência|Dia das Crianças|Finados|Proclamação|Consciência Negra|Natal)/;
+function bizDay(y, m, n = 5) {
+  const off = new Set(holidaysOf(y).filter(h => BIZ_OFF.test(h.name)).map(h => h.date.toDateString()));
+  let c = 0; for (let d = 1; d <= 31; d++) { const t = new Date(y, m, d); if (t.getMonth() !== m) break; if (t.getDay() && t.getDay() < 6 && !off.has(t.toDateString()) && ++c === n) return d; }
+  return 0;
+}
 T('calendar', 'Calendário do mês', {
-  box: { x: 1.5, y: 40, w: 17 }, card: true, opts: {}, fields: [],
-  render(b) {
+  box: { x: 1.5, y: 40, w: 17 }, card: true, opts: { d5: true }, fields: [{ k: 'd5', label: 'Marcar o 5º dia útil com pontilhado sutil', type: 'checkbox' }],
+  render(b, w) {
     let off = 0;
     const draw = () => {
       const t = new Date(); t.setDate(1); t.setMonth(t.getMonth() + off);
       const first = t.getDay(), days = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate(), now = new Date();
-      const cells = [...Array(first).fill(''), ...Array.from({ length: days }, (_, i) => i + 1)];
-      b.innerHTML = `<div class="head"><button class="ico" data-o="-1">‹</button><h2>${t.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</h2><button class="ico" data-o="1">›</button></div><div class="cal">${'DSTQQSS'.split('').map(x => `<b>${x}</b>`).join('')}${cells.map(c => `<span class="${c && off === 0 && c === now.getDate() ? 'td' : ''}">${c}</span>`).join('')}</div>`;
+      const cells = [...Array(first).fill(''), ...Array.from({ length: days }, (_, i) => i + 1)], d5 = w.opts.d5 !== false ? bizDay(t.getFullYear(), t.getMonth()) : 0;
+      b.innerHTML = `<div class="head"><button class="ico" data-o="-1">‹</button><h2>${t.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</h2><button class="ico" data-o="1">›</button></div><div class="cal">${'DSTQQSS'.split('').map(x => `<b>${x}</b>`).join('')}${cells.map(c => `<span class="${c && off === 0 && c === now.getDate() ? 'td' : ''}${c && c === d5 ? ' d5' : ''}"${c && c === d5 ? ' title="5º dia útil do mês"' : ''}>${c}</span>`).join('')}</div>`;
     };
     b.onclick = e => { const o = e.target.dataset.o; if (o) { off += +o; draw(); } }; draw();
   },

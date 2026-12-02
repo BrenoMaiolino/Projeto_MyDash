@@ -547,3 +547,6 @@ body.editing .tile b{top:-7px;right:calc(50% - var(--ts,46px)/2 - 9px);width:18p
 #updbtn span{font-weight:500;opacity:.7;font-size:11px}#updbtn[hidden]{display:none}
 #updnote{position:fixed;left:12px;bottom:110px;z-index:61;background:rgba(20,24,34,.95);color:#fff;font-size:12px;padding:8px 12px;border-radius:12px;opacity:0;transform:translateX(-20px);transition:.3s;pointer-events:none;max-width:300px}
 #updnote.on{opacity:1;transform:none}
+
+/* 5º dia útil: pontilhado sutil */
+.cal .d5{outline:1.5px dotted rgba(255,255,255,.5);outline-offset:-2px}
