@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "MyDash",
+  "version": "5.0.0",
+  "description": "Dashboard de nova aba para videomaker: widgets arrastáveis, clima e sol animados, notícias do Brasil, Kanban, Pomodoro, atalhos e chat com Claude.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "topSites",
+    "unlimitedStorage",
+    "favicon"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://air-quality-api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://nominatim.openstreetmap.org/*",
+    "https://router.project-osrm.org/*",
+    "https://routes.googleapis.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.unsplash.com/*",
+    "https://commons.wikimedia.org/*",
+    "https://noembed.com/*",
+    "https://news.google.com/*",
+    "https://g1.globo.com/*",
+    "https://www.cnnbrasil.com.br/*",
+    "https://feeds.folha.uol.com.br/*",
+    "https://agenciabrasil.ebc.com.br/*",
+    "https://telaviva.com.br/*",
+    "https://propmark.com.br/*",
+    "https://www.meioemensagem.com.br/*",
+    "https://adnews.com.br/*",
+    "https://www.b9.com.br/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; frame-src https://www.google.com https://maps.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'"
+  }
+}
