@@ -8,7 +8,7 @@ const Upd = (() => {
   const cur = () => chrome.runtime?.getManifest?.().version || '0';
   const num = v => String(v).split('.').map(n => parseInt(n, 10) || 0);
   const newer = (a, b) => { const x = num(a), y = num(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; };
-  const U = () => cfg.upd = { repo: '', branch: 'main', path: '', auto: true, ...(cfg.upd || {}) };
+  const U = () => cfg.upd = { repo: 'BrenoMaiolino/Projeto_MyDash', branch: 'main', path: '', auto: true, ...(cfg.upd || {}) };
   const base = () => { const u = U(), p = (u.path || '').replace(/^\/+|\/+$/g, ''); return p ? p + '/' : ''; };
   const raw = f => `https://raw.githubusercontent.com/${U().repo}/${U().branch}/${base()}${f}`;
   const okRepo = () => /^[\w.-]+\/[\w.-]+$/.test((U().repo || '').trim());

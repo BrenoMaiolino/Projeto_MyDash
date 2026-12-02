@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MyDash",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Dashboard de nova aba para videomaker: widgets arrastáveis, clima e sol animados, notícias do Brasil, Kanban, Pomodoro, atalhos e chat com Claude.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
