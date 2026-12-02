@@ -70,10 +70,11 @@ function mount(w) {
 function sendZ(w, dir) {
   const zs = cfg.widgets.map(x => x.z || 0), z = dir === 'back' ? Math.min(...zs) - 1 : Math.max(...zs) + 1; w.z = z; style(w); save();
 }
-/* Tela dividida / janela estreita: o layout foi pensado para ~1440 px de largura. Abaixo disso cada widget é reduzido (scale) e
+/* Tela dividida / janela estreita: cada widget é reduzido (scale) na proporção janela ÷ tela e
    alargado na mesma proporção, para ocupar a MESMA fração da tela e manter textos, ícones e cartões proporcionais. */
-const REF_W = 1440; let K = 1;
-const calcK = () => { K = Math.max(.5, Math.min(1, innerWidth / REF_W)); document.documentElement.style.setProperty('--k', K); return K; };
+/* referência = largura da TELA do computador: janela em tela cheia = 1; metade da tela (tela dividida) = ~0,5 */
+let K = 1;
+const calcK = () => { const ref = Math.max(screen.availWidth || 0, screen.width || 0, innerWidth); let k = innerWidth / ref; k = k > .92 ? 1 : Math.max(.5, k); K = +k.toFixed(3); document.documentElement.style.setProperty('--k', K); document.documentElement.style.setProperty('--u', K < 1 ? (ref / 100) + 'px' : '1vw'); return K; };
 calcK();
 function style(w) {
   const el = els[w.id]; if (!el) return;

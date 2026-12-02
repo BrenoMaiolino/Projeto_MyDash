@@ -19,7 +19,7 @@ const Live = (() => {
     const nd = { drizzle: 18, rain: 34, storm: 46 }[mode] || 0;
     drops = [...Array(Math.round(nd * p))].map(() => newDrop(true));
     flakes = mode === 'snow' ? [...Array(Math.round(170 * p))].map(() => ({ x: R(0, W), y: R(0, H), z: R(.4, 1), s: R(0, 6) })) : [];
-    clouds = mode === 'cloud' ? [...Array(Math.max(5, Math.round(14 * p)))].map(() => ({ x: R(-.2, 1.2) * W, y: R(-.05, .6) * H, s: R(.7, 1.7) * d, v: R(.12, .4) * d, a: R(.35, .75), f: Math.random() < .5 ? 1 : -1 })) : [];
+    clouds = mode === 'cloud' ? [...Array(Math.max(5, Math.round(14 * p)))].map(() => ({ x: R(-.2, 1.2) * W, y: R(-.05, .6) * H, s: R(.7, 1.7) * d, v: R(.12, .4) * d, a: R(.3, .6), f: Math.random() < .5 ? 1 : -1 })) : [];
     clouds = mode === 'fog' ? [...Array(Math.max(5, Math.round(10 * p)))].map(() => ({ x: R(-.3, 1.2) * W, y: R(.25, .95) * H, s: R(1.6, 3) * d, v: R(.08, .25) * d, a: R(.12, .3), f: Math.random() < .5 ? 1 : -1 })) : clouds;
     stars = mode === 'night' ? [...Array(Math.round(220 * p))].map(() => ({ x: R(0, W), y: R(0, H * .9), r: R(.5, 1.8) * d, s: R(0, 6), k: R(.02, .08) })) : [];
     gusts = mode === 'wind' ? [...Array(Math.round(40 * p) + 6)].map(() => ({ x: R(0, W), y: R(0, H), l: R(80, 260) * d, v: R(14, 30) * d, a: R(.12, .35), leaf: Math.random() < .3, r: R(0, 6), c: ['#d98b3a', '#b5651d', '#8aa63a', '#c4452d'][Math.floor(R(0, 4))] })) : [];
@@ -130,14 +130,14 @@ const Live = (() => {
   function cloudSprite() {   // nuvem fofa desenhada uma vez e reaproveitada
     const c = document.createElement('canvas'); c.width = 420; c.height = 200; const x = c.getContext('2d');
     for (const [px, py, pr] of [[110, 120, 70], [180, 90, 85], [260, 105, 80], [320, 130, 60], [215, 135, 75], [150, 140, 55]]) {
-      const gr = x.createRadialGradient(px, py, 0, px, py, pr); gr.addColorStop(0, 'rgba(235,240,247,.95)'); gr.addColorStop(.55, 'rgba(205,213,224,.55)'); gr.addColorStop(1, 'rgba(190,200,215,0)');
+      const gr = x.createRadialGradient(px, py, 0, px, py, pr); gr.addColorStop(0, 'rgba(138,148,163,.9)'); gr.addColorStop(.55, 'rgba(112,122,138,.5)'); gr.addColorStop(1, 'rgba(96,106,122,0)');
       x.fillStyle = gr; x.beginPath(); x.arc(px, py, pr, 0, 7); x.fill();
     }
     return c;
   }
   function cloudy(dt, p, d) {
     cloudSpr = cloudSpr || cloudSprite();
-    g.fillStyle = 'rgba(70,82,100,.30)'; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(52,62,78,.42)'; g.fillRect(0, 0, W, H);
     for (const c of clouds) {
       c.x += c.v * dt * c.f; const w = 420 * c.s * 1.6; if (c.f > 0 && c.x > W + w * .2) c.x = -w; if (c.f < 0 && c.x < -w) c.x = W + w * .2;
       g.globalAlpha = c.a; g.drawImage(cloudSpr, c.x, c.y, w, 200 * c.s * 1.6);
@@ -145,7 +145,7 @@ const Live = (() => {
     g.globalAlpha = 1;
   }
   function fogFx(dt, p, d) {
-    cloudSpr = cloudSpr || cloudSprite(); g.fillStyle = 'rgba(205,214,224,.20)'; g.fillRect(0, 0, W, H);
+    cloudSpr = cloudSpr || cloudSprite(); g.fillStyle = 'rgba(150,160,172,.26)'; g.fillRect(0, 0, W, H);
     for (const c of clouds) { c.x += c.v * dt * c.f; const w = 420 * c.s * 1.6; if (c.f > 0 && c.x > W + w * .2) c.x = -w; if (c.f < 0 && c.x < -w) c.x = W + w * .2; g.globalAlpha = c.a; g.drawImage(cloudSpr, c.x, c.y - 100 * c.s, w, 200 * c.s * 1.2); }
     g.globalAlpha = 1;
   }
@@ -252,7 +252,8 @@ const Live = (() => {
     if (m === 'auto' && perf().fps) { const w = await fetchWx(); m = fromCode(w); L.now = m; }
     if (typeof Season !== 'undefined' && Season.snowOn()) m = 'snow';
     if (L.on === false || !perf().fps) m = 'off';
-    mode = m; setFxBlur(); seed(); g.clearRect(0, 0, W, H); g2.clearRect(0, 0, W, H); cardsOn = false; cardT = 0; const el = $('#liveNow'); if (el) el.textContent = 'Agora: ' + (mode === 'snow' ? 'Neve (tema de Natal)' : LIVE_MODES.find(x => x[0] === mode)?.[1] || mode);
+    mode = m; cv.style.zIndex = (m === 'cloud' || m === 'fog' || m === 'night') ? '0' : '';   // nuvens, neblina e estrelas ficam ATRÁS dos widgets (chuva/vento/granizo passam por cima)
+    setFxBlur(); seed(); g.clearRect(0, 0, W, H); g2.clearRect(0, 0, W, H); cardsOn = false; cardT = 0; const el = $('#liveNow'); if (el) el.textContent = 'Agora: ' + (mode === 'snow' ? 'Neve (tema de Natal)' : LIVE_MODES.find(x => x[0] === mode)?.[1] || mode);
     if (mode !== 'off' && !document.hidden) { last = performance.now(); nextBolt = last + 1500; raf = requestAnimationFrame(frame); }
   }
   setInterval(() => { if (cfg?.live?.mode === 'auto' && !document.hidden) { wx = wx && Date.now() - wx.t < 24e4 ? wx : null; apply(); } }, 24e4);
