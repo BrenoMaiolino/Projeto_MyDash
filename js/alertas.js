@@ -34,7 +34,8 @@ const Alerts = (() => {
   function show() {   // notificação: aparece 5 s e some
     if (!list.length) return;
     if (!toast) { toast = document.createElement('div'); toast.id = 'alerttoast'; document.body.append(toast); }
-    toast.innerHTML = list.slice(0, 3).map(a => `<div class="al sev${a.sev}"><b>⚠ ${esc(a.title)}</b><p>${esc(a.text)}</p><small>${esc(a.src)}</small></div>`).join('') + (list.length > 3 ? `<small>+ ${list.length - 3} alerta(s)</small>` : '');
+    const cut = (t, n) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
+    toast.innerHTML = list.slice(0, 2).map(a => `<div class="al sev${a.sev}"><b>⚠ ${esc(cut(a.title, 60))}</b><p>${esc(cut(a.text, 110))}</p><small>${esc(a.src)}</small></div>`).join('') + (list.length > 2 ? `<small>+ ${list.length - 2} alerta(s)</small>` : '');
     toast.classList.add('on'); clearTimeout(hideT); hideT = setTimeout(() => toast.classList.remove('on'), 5000);
   }
   async function check(force) {

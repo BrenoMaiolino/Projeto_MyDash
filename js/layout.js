@@ -35,9 +35,9 @@ function mount(w) {
   cap.onpointerdown = e => {
     if (e.target.closest('button')) return;
     if (w.type === 'links' && !e.target.classList.contains('rh') && TYPES.links.editDown(el, w, e)) return;
-    const rh = e.target.classList.contains('rh'), hOf = x => els[x.id].offsetHeight / innerHeight * 100;
+    const rh = e.target.classList.contains('rh'), hOf = x => els[x.id].offsetHeight * (els[x.id].style.scale || 1) / innerHeight * 100;
     const s = { x: e.clientX, y: e.clientY, wx: w.x, wy: w.y, ww: w.w, wh: hOf(w) };
-    const others = TYPES[w.type].free ? [] : cfg.widgets.filter(o => o !== w && els[o.id]).map(o => ({ x: o.x, y: o.y, w: o.w, h: els[o.id].offsetHeight / innerHeight * 100 }));
+    const others = TYPES[w.type].free ? [] : cfg.widgets.filter(o => o !== w && els[o.id]).map(o => ({ x: o.x, y: o.y, w: o.w, h: els[o.id].offsetHeight * (els[o.id].style.scale || 1) / innerHeight * 100 }));
     const near = (v, c, thr) => { let b = null; for (const k of c) { const dd = Math.abs(v - k.v); if (dd < thr && (!b || dd < b.d)) b = { d: dd, ...k }; } return b; };
     const axis = (v, size, key, osize) => {   // devolve {v, g}: posição magnética e linha-guia
       const M = 1.5, c = [{ v: M, g: M }, { v: 100 - M - size, g: 100 - M }, { v: 50 - size / 2, g: 50 }];
@@ -70,9 +70,16 @@ function mount(w) {
 function sendZ(w, dir) {
   const zs = cfg.widgets.map(x => x.z || 0), z = dir === 'back' ? Math.min(...zs) - 1 : Math.max(...zs) + 1; w.z = z; style(w); save();
 }
+/* Tela dividida / janela estreita: o layout foi pensado para ~1440 px de largura. Abaixo disso cada widget é reduzido (scale) e
+   alargado na mesma proporção, para ocupar a MESMA fração da tela e manter textos, ícones e cartões proporcionais. */
+const REF_W = 1440; let K = 1;
+const calcK = () => { K = Math.max(.5, Math.min(1, innerWidth / REF_W)); document.documentElement.style.setProperty('--k', K); return K; };
+calcK();
 function style(w) {
   const el = els[w.id]; if (!el) return;
-  Object.assign(el.style, { left: w.x + '%', top: w.y + '%', width: w.w + '%', height: (w.auto || TYPES[w.type].square) ? 'auto' : w.h + '%', minWidth: TYPES[w.type].square ? '112px' : '', textAlign: w.align });
+  const sc = !TYPES[w.type].free && K < 1, kk = sc ? K : 1;
+  el.style.scale = sc ? K : ''; el.style.transformOrigin = sc ? '0 0' : '';
+  Object.assign(el.style, { left: w.x + '%', top: w.y + '%', width: (w.w / kk) + '%', height: (w.auto || TYPES[w.type].square) ? 'auto' : (w.h / kk) + '%', minWidth: TYPES[w.type].square ? '112px' : '', textAlign: w.align });
   el.style.setProperty('--s', w.size); el.style.zIndex = w.z != null ? 3 + w.z : ''; el.style.rotate = TYPES[w.type].free ? (w.opts.rot || 0) + 'deg' : ''; el.classList.toggle('postit', !!TYPES[w.type].free); el.style.color = w.textColor || ''; el.style.fontFamily = fontOf(w.font, w.fontCustom); el.style.fontWeight = w.weight || ''; el.classList.toggle('fw', !!w.weight);
   $('.body', el).style.background = w.card ? rgba(w.bgColor, (w.bgOpacity ?? 38) / 100) : '';
   el.classList.toggle('card', w.card); el.classList.toggle('auto', w.auto || !!TYPES[w.type].square);
@@ -110,3 +117,5 @@ function autoRefresh() {
   });
 }
 setInterval(autoRefresh, 60e3); document.addEventListener('visibilitychange', () => !document.hidden && autoRefresh());
+
+let kT; addEventListener('resize', () => { clearTimeout(kT); kT = setTimeout(() => { const old = K; calcK(); if (K !== old && cfg) cfg.widgets.forEach(style); }, 120); });
