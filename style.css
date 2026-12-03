@@ -553,3 +553,53 @@ body.editing .tile b{top:-7px;right:calc(50% - var(--ts,46px)/2 - 9px);width:18p
 
 /* tela dividida: post-its só reduzem a fonte (giram sem mudar de origem) */
 .widget.postit{font-size:calc(var(--s)*14px*var(--k,1))}
+
+/* ===== Painel de configuração: visual refinado (5.0.7) ===== */
+#side{--ac:#7cc4ff}
+#side .tabs{padding:4px 10px 10px;gap:6px;position:relative}
+#side .tabs button[data-tab]{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;font-weight:600;border:1px solid transparent}
+#side .tabs button i{font-style:normal;font-size:14px}
+#side .tabs button.on{background:linear-gradient(135deg,rgba(124,196,255,.28),rgba(124,196,255,.12));border-color:rgba(124,196,255,.45)}
+#side .tabs button:not(.on):hover{background:rgba(255,255,255,.08);opacity:1}
+#sideClose{flex:none!important;width:30px;height:30px;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center}
+#sideBody{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+#side input[type=text],#side input[type=search],#side input[type=number],#side input[type=password],#side input[type=url],#side select,#side textarea{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 10px;transition:border-color .2s,background .2s}
+#side input:focus,#side select:focus,#side textarea:focus{outline:none;border-color:var(--ac);background:rgba(124,196,255,.08)}
+#side input[type=range]{accent-color:var(--ac)}
+#side input[type=color]{border-radius:8px;border:1px solid rgba(255,255,255,.2);padding:0;height:28px;width:40px;background:none}
+#side .btn,#side button.btn{border-radius:9px;transition:transform .15s,background .2s}
+#side .btn:hover{transform:translateY(-1px)}
+/* interruptor no lugar de caixa de seleção */
+#side input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:20px;border-radius:20px;background:rgba(255,255,255,.2);position:relative;cursor:pointer;transition:background .2s;border:0;margin:0}
+#side input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+#side input[type=checkbox]:checked{background:#34c759}
+#side input[type=checkbox]:checked::after{transform:translateX(14px)}
+/* busca + acordeão do Geral */
+.gsearch{position:sticky;top:-14px;z-index:2;margin:-14px -14px 10px;padding:12px 14px 8px;background:rgba(14,16,22,.96)}
+.gsearch input{width:100%}
+.acc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;margin-bottom:8px;overflow:hidden;transition:border-color .2s}
+.acc.open{border-color:rgba(124,196,255,.3);background:rgba(255,255,255,.06)}
+.acc[hidden]{display:none}
+.acch{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;background:none;border:0;color:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.acch:hover{background:rgba(255,255,255,.05)}
+.acch i{font-style:normal;font-size:16px;width:22px;text-align:center}
+.acch span{flex:1}
+.acch b{font-size:18px;opacity:.5;transition:transform .25s}
+.acc.open .acch b{transform:rotate(90deg)}
+.accb{display:none;padding:4px 12px 12px}
+.acc.open .accb{display:block;animation:accIn .25s var(--ease,ease)}
+@keyframes accIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pi{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+#side .tabs .pi{width:16px;height:16px}
+#sideClose .pi{width:15px;height:15px}
+.acch i{display:grid;place-items:center;color:var(--ac,#7cc4ff)}
+.acch i .pi{width:18px;height:18px}
+.gsearch{position:sticky}
+.gsearch .pi{position:absolute;left:25px;top:50%;margin-top:2px;transform:translateY(-50%);opacity:.55;width:15px;height:15px;pointer-events:none}
+.gsearch input{padding-left:34px!important}
+#side .btn.ib,#side .btn:has(.pi){display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.pf{display:flex!important;flex-direction:column;align-items:center;gap:6px}
+.pf .pi{width:22px;height:22px}
+.item .ico,.ico:has(.pi){display:grid;place-items:center}
+.ico .pi{width:14px;height:14px}
+#gear .pi,#addnote .pi,#livebtn .pi{width:18px;height:18px;vertical-align:middle}

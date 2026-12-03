@@ -6,7 +6,7 @@ T('greeting', 'Saudação', {
   tick(b, w) {
     const h = new Date().getHours();
     const g = w.opts.fixed ? w.opts.fixed.replace('{nome}', w.opts.name)
-      : `${h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}${w.opts.name ? ', ' + w.opts.name : ''}`;
+      : `${h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}, ${w.opts.name ? ', ' + w.opts.name : ''}`;
     const e = b.firstChild; if (e && e.textContent !== g) e.textContent = g;
   },
 });
